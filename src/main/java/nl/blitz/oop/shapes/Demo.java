@@ -31,13 +31,21 @@ public class Demo {
         // Compute total area using polymorphism
         double totalArea = 0.0;
         for (Shape shape : shapes) {
-            totalArea += shape.area();
+            if (shape instanceof Circle) {
+                totalArea += ((Circle) shape).area();
+            } else if (shape instanceof Rectangle) {
+                totalArea += ((Rectangle) shape).area();
+            }
         }
         
         // Compute total perimeter using polymorphism
         double totalPerimeter = 0.0;
         for (Shape shape : shapes) {
-            totalPerimeter += shape.perimeter();
+            if (shape instanceof Circle) {
+                totalPerimeter += ((Circle) shape).perimeter();
+            } else if (shape instanceof Rectangle) {
+                totalPerimeter += ((Rectangle) shape).perimeter();
+            }
         }
         
         // Print results

@@ -6,18 +6,18 @@ package nl.blitz.oop.shapes;
  */
 public class Circle extends Shape {
     
-    private final double radius;
+    public double radius;
     
     /**
      * Creates a new Circle with the given radius.
      * @param radius the radius of the circle (must be positive)
      * @throws IllegalArgumentException if radius is not positive
      */
-    public Circle(double radius) {
-        if (radius <= 0) {
+    public Circle(double r) {
+        if (r <= 0) {
             throw new IllegalArgumentException("Radius must be positive");
         }
-        this.radius = radius;
+        this.radius = r;
     }
     
     /**

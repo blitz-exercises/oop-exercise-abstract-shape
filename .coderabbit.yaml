@@ -7,8 +7,7 @@ enable_free_tier: true
 
 reviews:
   profile: chill
-  tone_instructions: "Make sure to roast all bad code"
-  request_changes_workflow: true
+  request_changes_workflow: false
   high_level_summary: true
   high_level_summary_placeholder: '@coderabbitai summary'
   auto_title_placeholder: '@coderabbitai'
@@ -16,7 +15,7 @@ reviews:
   review_status: true
   collapse_walkthrough: false
 
-  # Keep reviews focused on source and README
+  # Keep reviews focused on source
   path_filters:
     - "src/**"
 
@@ -64,6 +63,66 @@ reviews:
     labels: []
     drafts: false
     base_branches: []
+
+pre_merge_checks:
+  title:
+    mode: warning
+    requirements: "Title should be concise and descriptive"
+  description:
+    mode: warning
+  issue_assessment:
+    mode: warning
+
+  custom_checks:
+    - mode: error
+      name: "Abstract base type"
+      instructions: >
+        Fail if Shape.java does not exist at src/main/java/nl/blitz/oop/shapes/Shape.java,
+        or if it does not declare 'public abstract class Shape',
+        or if it does not declare both abstract methods:
+        - public abstract double area();
+        - public abstract double perimeter();
+
+    - mode: error
+      name: "Inheritance structure"
+      instructions: >
+        Fail if Circle.java or Rectangle.java do not exist,
+        or if Circle.java does not contain 'extends Shape',
+        or if Rectangle.java does not contain 'extends Shape'.
+
+    - mode: error
+      name: "Constructor signatures"
+      instructions: >
+        Fail if Circle.java does not contain 'public Circle(double radius)',
+        or if Rectangle.java does not contain 'public Rectangle(double width, double height)'.
+
+    - mode: error
+      name: "No instanceof usage"
+      instructions: >
+        Fail if any Java file under src/main/java/nl/blitz/oop/shapes uses 'instanceof'
+        to select behavior for area or perimeter aggregation.
+        Enforce polymorphism: aggregations should call shape.area() / shape.perimeter()
+        directly, without any instanceof branching.
+
+    - mode: error
+      name: "Encapsulation"
+      instructions: >
+        Fail if Circle.radius is not private,
+        or if Rectangle.width is not private,
+        or if Rectangle.height is not private,
+        or if there are any public mutable fields anywhere under nl.blitz.oop.shapes.
+
+    - mode: error
+      name: "Package hygiene"
+      instructions: >
+        Fail if any class file under src/main/java/nl/blitz/oop/shapes does not declare
+        'package nl.blitz.oop.shapes;'. This includes Shape.java, Circle.java, Rectangle.java, and Demo.java.
+
+    - mode: warning
+      name: "Demo scaffold behavior"
+      instructions: >
+        Warn if Demo.java prints computed area or perimeter values using System.out.println
+        with area or perimeter in the output.
 
 tools:
   github-checks:
