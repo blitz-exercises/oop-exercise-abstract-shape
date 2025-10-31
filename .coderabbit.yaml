@@ -36,22 +36,35 @@ reviews:
           - Circle.java and Rectangle.java both extend Shape
 
         • Constructors
-          - Circle has:    public Circle(double radius)
-          - Rectangle has: public Rectangle(double width, double height)
+          - Circle has constructor: public Circle(double ...) (parameter name can vary: radius, r, etc.)
+          - Rectangle has constructor: public Rectangle(double ..., double ...) (parameter names can vary)
+          - Both constructors must validate that dimensions are positive (> 0)
+          - Both constructors must throw IllegalArgumentException if validation fails
+          - Exception message text can vary - only verify that IllegalArgumentException is thrown
+
+        • Method implementation
+          - Circle.area() must be implemented (not throw UnsupportedOperationException)
+          - Circle.perimeter() must be implemented (not throw UnsupportedOperationException)
+          - Rectangle.area() must be implemented (not throw UnsupportedOperationException)
+          - Rectangle.perimeter() must be implemented (not throw UnsupportedOperationException)
+          - Allow different but mathematically equivalent formula implementations
+          - Methods must return double values
 
         • Encapsulation
           - Circle.radius and Rectangle.width/height are private
           - No public mutable fields anywhere under nl.blitz.oop.shapes
 
-        • No instanceof (teach/use polymorphism)
-          - Aggregations (e.g., totals) should call shape.area() / shape.perimeter()
-            directly, without any instanceof branching
+        • Polymorphism in Demo
+          - Demo.java must create a List<Shape> (allow ArrayList<Shape>, List.of(), var declarations, etc.)
+          - Demo.java must add multiple Circle and Rectangle instances to the list
+          - Demo.java must compute total area by iterating and calling shape.area() directly
+          - Demo.java must compute total perimeter by iterating and calling shape.perimeter() directly
+          - Allow any iteration style (enhanced for loop, iterator, streams, etc.)
+          - Allow any variable names
+          - NO instanceof checks allowed - must use polymorphism directly
 
         • Package hygiene
           - All classes declare: package nl.blitz.oop.shapes
-
-        • Demo scaffold behavior
-          - Demo.java may exist for wiring, but should not print computed area/perimeter
 
 
   auto_review:
@@ -93,8 +106,20 @@ pre_merge_checks:
     - mode: error
       name: "Constructor signatures"
       instructions: >
-        Fail if Circle.java does not contain 'public Circle(double radius)',
-        or if Rectangle.java does not contain 'public Rectangle(double width, double height)'.
+        Fail if Circle.java does not contain a constructor matching pattern 'public Circle(double'
+        (parameter name can be anything: radius, r, etc.),
+        or if Rectangle.java does not contain a constructor matching pattern 'public Rectangle(double'
+        with two double parameters (parameter names can vary).
+        Do not fail based on parameter names - only check that constructors exist with correct types.
+
+    - mode: error
+      name: "Constructor validation"
+      instructions: >
+        Fail if Circle constructor does not contain validation logic that checks for values <= 0
+        (or equivalent checks like < 0 || == 0) and throws IllegalArgumentException.
+        Fail if Rectangle constructor does not validate both width and height similarly.
+        Do not fail based on exact exception message text - only verify that IllegalArgumentException
+        is thrown with validation present. Allow any descriptive message text.
 
     - mode: error
       name: "No instanceof usage"
@@ -103,6 +128,17 @@ pre_merge_checks:
         to select behavior for area or perimeter aggregation.
         Enforce polymorphism: aggregations should call shape.area() / shape.perimeter()
         directly, without any instanceof branching.
+
+    - mode: error
+      name: "Method implementation"
+      instructions: >
+        Fail if Circle.area() throws UnsupportedOperationException,
+        or if Circle.perimeter() throws UnsupportedOperationException,
+        or if Rectangle.area() throws UnsupportedOperationException,
+        or if Rectangle.perimeter() throws UnsupportedOperationException.
+        Do not fail if methods use different but mathematically equivalent formulas
+        (e.g., Math.pow vs multiplication, intermediate variables, etc.).
+        Only verify that methods return a double value and don't throw UnsupportedOperationException.
 
     - mode: error
       name: "Encapsulation"
@@ -118,11 +154,17 @@ pre_merge_checks:
         Fail if any class file under src/main/java/nl/blitz/oop/shapes does not declare
         'package nl.blitz.oop.shapes;'. This includes Shape.java, Circle.java, Rectangle.java, and Demo.java.
 
-    - mode: warning
-      name: "Demo scaffold behavior"
+    - mode: error
+      name: "Polymorphism in Demo"
       instructions: >
-        Warn if Demo.java prints computed area or perimeter values using System.out.println
-        with area or perimeter in the output.
+        Fail if Demo.java does not create a List<Shape> (or ArrayList<Shape>, var with List<Shape> type, etc.),
+        or if Demo.java does not add multiple Circle and Rectangle instances to the list,
+        or if Demo.java does not iterate through the list and compute totals by calling shape.area()
+        and shape.perimeter() directly without instanceof checks.
+        Allow any iteration style (enhanced for loop, iterator, streams), any variable names,
+        and any method of aggregating totals (sum in loop, stream().sum(), etc.).
+        The key requirement is that area() and perimeter() are called directly on Shape references
+        without instanceof type checking.
 
 tools:
   github-checks:
