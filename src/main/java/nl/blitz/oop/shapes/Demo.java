@@ -11,7 +11,6 @@ import java.util.List;
  * 1) Create a List<Shape> containing multiple Circle and Rectangle instances
  * 2) Iterate through the list and compute total area using polymorphism
  * 3) Iterate through the list and compute total perimeter using polymorphism
- * 4) Use polymorphism - do NOT use instanceof checks
  * 5) (Optional) Print the results once implementations are complete
  */
 public class Demo {

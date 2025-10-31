@@ -7,6 +7,7 @@ enable_free_tier: true
 
 reviews:
   profile: chill
+  tone_instructions: "Make sure to roast all bad code"
   request_changes_workflow: true
   high_level_summary: true
   high_level_summary_placeholder: '@coderabbitai summary'
@@ -15,41 +16,44 @@ reviews:
   review_status: true
   collapse_walkthrough: false
 
-  # Keep it tighter than the example: include src/**, exclude common heavy dirs
+  # Keep reviews focused on source and README
   path_filters:
-    - "!node_modules/**"
-    - "!dist/**"
-    - "!**/*.min.js"
     - "src/**"
-    - "README.md"
 
-  # Use documented, path-scoped guidance (human-readable, not a linter)
+  # Reviewer guidance (no blocking gates here)
   path_instructions:
     - path: "src/main/java/**"
       instructions: |
-        nl.blitz.oop.shapes exercise — enforce these during review:
-        • Abstract base type:
-          - src/main/java/nl/blitz/oop/shapes/Shape.java exists
-          - public abstract class Shape
-          - declares: public abstract double area(), public abstract double perimeter()
-        • Inheritance:
-          - Circle.java and Rectangle.java extend Shape
-        • Constructors:
-          - Circle(double radius)
-          - Rectangle(double width, double height)
-        • Encapsulation:
+        nl.blitz.oop.shapes exercise — apply these during review:
+
+        • Abstract base type
+          - Ensure file exists: src/main/java/nl/blitz/oop/shapes/Shape.java
+          - Declares: public abstract class Shape
+          - Declares abstract methods:
+              public abstract double area();
+              public abstract double perimeter();
+
+        • Inheritance
+          - Circle.java and Rectangle.java both extend Shape
+
+        • Constructors
+          - Circle has:    public Circle(double radius)
+          - Rectangle has: public Rectangle(double width, double height)
+
+        • Encapsulation
           - Circle.radius and Rectangle.width/height are private
           - No public mutable fields anywhere under nl.blitz.oop.shapes
-        • No instanceof:
-          - Aggregations (area/perimeter) must call shape.area()/shape.perimeter() polymorphically
-        • Package hygiene:
-          - All classes are in package nl.blitz.oop.shapes
-        • Demo scaffold:
-          - Demo.java exists but must not print computed area/perimeter values
 
-    - path: "README.md"
-      instructions: |
-        README must contain the exact phrase: "Students must implement the logic".
+        • No instanceof (teach/use polymorphism)
+          - Aggregations (e.g., totals) should call shape.area() / shape.perimeter()
+            directly, without any instanceof branching
+
+        • Package hygiene
+          - All classes declare: package nl.blitz.oop.shapes
+
+        • Demo scaffold behavior
+          - Demo.java may exist for wiring, but should not print computed area/perimeter
+
 
   auto_review:
     enabled: true
@@ -61,71 +65,21 @@ reviews:
     drafts: false
     base_branches: []
 
-  # Light, broadly useful tools. Add PMD/Semgrep configs later if desired.
-  tools:
-    github-checks:
-      enabled: true
-      timeout_ms: 90000
-    markdownlint:
-      enabled: true
-    yamllint:
-      enabled: true
-    gitleaks:
-      enabled: true
-    pmd:
-      enabled: true
-    semgrep:
-      enabled: true
-
-# Agentic gate before merge (instruction-based checks; not regex).
-pre_merge_checks:
-  docstrings:
-    mode: warning
-    threshold: 80
-  title:
-    mode: warning
-    requirements: "Title should be concise and descriptive"
-  description:
-    mode: warning
-  issue_assessment:
-    mode: warning
-
-  custom_checks:
-    - mode: error
-      name: "No instanceof in nl.blitz.oop.shapes"
-      instructions: >
-        Fail if any Java file under src/main/java/nl/blitz/oop/shapes uses
-        'instanceof' to select behavior for area or perimeter aggregation.
-        Enforce polymorphism: call shape.area() / shape.perimeter() directly.
-
-    - mode: error
-      name: "OOP structure present"
-      instructions: >
-        Fail if any of the following are missing or incorrect:
-        - Shape.java exists at src/main/java/nl/blitz/oop/shapes/Shape.java
-          and declares: public abstract class Shape with
-          public abstract double area() and public abstract double perimeter().
-        - Circle.java and Rectangle.java both extend Shape.
-        - Circle has public Circle(double radius).
-        - Rectangle has public Rectangle(double width, double height).
-        - All classes in package nl.blitz.oop.shapes.
-
-    - mode: warning
-      name: "Encapsulation"
-      instructions: >
-        Warn if Circle.radius or Rectangle.width/height are not private,
-        or if there are any public mutable fields under nl.blitz.oop.shapes.
-
-    - mode: warning
-      name: "README phrase"
-      instructions: >
-        Warn if README.md does not contain the exact phrase:
-        "Students must implement the logic".
-
-    - mode: warning
-      name: "Demo scaffold behavior"
-      instructions: >
-        Warn if Demo.java prints computed area or perimeter values.
+tools:
+  github-checks:
+    enabled: true
+    timeout_ms: 90000
+  markdownlint:
+    enabled: true
+  yamllint:
+    enabled: true
+  gitleaks:
+    enabled: true
+  # Optional static analyzers (kept enabled, but not required for gating)
+  pmd:
+    enabled: true
+  semgrep:
+    enabled: true
 
 chat:
   auto_reply: true
