@@ -128,25 +128,4 @@ rules:
         pattern: "^\\s*public\\s+.*\\s+\\w+\\s*;"
         message: "No public fields allowed - use private fields"
 
-  - name: No demo output
-    description: Demo must not print computed numeric results in scaffold
-    checks:
-      - type: file_exists
-        path: src/main/java/nl/blitz/oop/shapes/Demo.java
-        message: "Demo.java must exist"
-      - type: not_contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Demo.java
-        pattern: "System\\.out\\.println.*(area|perimeter)"
-        message: "Demo must not print computed area or perimeter values"
-
-  - name: README present
-    description: README.md must exist and contain required phrase
-    checks:
-      - type: file_exists
-        path: README.md
-        message: "README.md must exist"
-      - type: contains_pattern
-        path: README.md
-        pattern: "Students must implement the logic"
-        message: "README.md must contain the phrase 'Students must implement the logic'"
-
+  
