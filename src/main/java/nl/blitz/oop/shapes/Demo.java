@@ -22,27 +22,32 @@ public class Demo {
      * methods are complete.
      */
     public static void main(String[] args) {
-        // TODO: Create a List<Shape> with multiple shapes
-        // List<Shape> shapes = new ArrayList<>();
-        // shapes.add(new Circle(5.0));
-        // shapes.add(new Rectangle(3.0, 4.0));
-        // ... add more shapes ...
+        // Create a List<Shape> with multiple shapes
+        List<Shape> shapes = new ArrayList<>();
+        shapes.add(new Circle(5.0));
+        shapes.add(new Rectangle(3.0, 4.0));
+        shapes.add(new Circle(2.0));
+        shapes.add(new Rectangle(6.0, 7.0));
         
-        // TODO: Compute total area using polymorphism
-        // double totalArea = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalArea += shape.area();
-        // }
+        // MISTAKE: Using instanceof checks instead of polymorphism (violates no instanceof rule)
+        double totalArea = 0.0;
+        double totalPerimeter = 0.0;
         
-        // TODO: Compute total perimeter using polymorphism
-        // double totalPerimeter = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalPerimeter += shape.perimeter();
-        // }
+        for (Shape shape : shapes) {
+            if (shape instanceof Circle) {
+                Circle circle = (Circle) shape;
+                totalArea += circle.area();
+                totalPerimeter += circle.perimeter();
+            } else if (shape instanceof Rectangle) {
+                Rectangle rectangle = (Rectangle) shape;
+                totalArea += rectangle.area();
+                totalPerimeter += rectangle.perimeter();
+            }
+        }
         
-        // TODO: (Optional) Print results once implementations are done
-        // System.out.println("Total area: " + totalArea);
-        // System.out.println("Total perimeter: " + totalPerimeter);
+        // Print results
+        System.out.println("Total area: " + totalArea);
+        System.out.println("Total perimeter: " + totalPerimeter);
     }
 }
 

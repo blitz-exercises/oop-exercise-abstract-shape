@@ -6,7 +6,8 @@ package nl.blitz.oop.shapes;
  */
 public class Circle extends Shape {
     
-    private final double radius;
+    // MISTAKE: Field should be private but is public (violates encapsulation rule)
+    public final double radius;
     
     /**
      * Creates a new Circle with the given radius.
@@ -14,8 +15,10 @@ public class Circle extends Shape {
      * @throws IllegalArgumentException if radius is not positive
      */
     public Circle(double radius) {
-        // TODO: Student implements validation here
         // Validate that radius > 0, throw IllegalArgumentException if not
+        if (radius <= 0) {
+            throw new IllegalArgumentException("Radius must be positive");
+        }
         this.radius = radius;
     }
     
@@ -25,7 +28,7 @@ public class Circle extends Shape {
      */
     @Override
     public double area() {
-        throw new UnsupportedOperationException("TODO");
+        return Math.PI * radius * radius;
     }
     
     /**
@@ -34,7 +37,7 @@ public class Circle extends Shape {
      */
     @Override
     public double perimeter() {
-        throw new UnsupportedOperationException("TODO");
+        return 2 * Math.PI * radius;
     }
 }
 
