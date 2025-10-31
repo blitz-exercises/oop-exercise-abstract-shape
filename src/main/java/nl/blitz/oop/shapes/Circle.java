@@ -6,7 +6,7 @@ package nl.blitz.oop.shapes;
  */
 public class Circle extends Shape {
     
-    public final double radius;
+    private final double radius;
     
     /**
      * Creates a new Circle with the given radius.
