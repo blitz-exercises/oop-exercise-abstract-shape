@@ -32,7 +32,7 @@ public class Rectangle extends Shape {
      */
     @Override
     public double area() {
-        throw new UnsupportedOperationException("TODO");
+        return width * height;
     }
     
     /**
@@ -41,7 +41,7 @@ public class Rectangle extends Shape {
      */
     @Override
     public double perimeter() {
-        throw new UnsupportedOperationException("TODO");
+        return 2 * (width + height);
     }
 }
 
