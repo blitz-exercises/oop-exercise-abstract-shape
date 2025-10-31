@@ -1,131 +1,147 @@
-rules:
-  - name: Abstract base class exists
-    description: Class nl.blitz.oop.shapes.Shape must exist and be abstract, declaring abstract methods area() and perimeter()
-    checks:
-      - type: file_exists
-        path: src/main/java/nl/blitz/oop/shapes/Shape.java
-        message: "Shape.java must exist in nl.blitz.oop.shapes package"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Shape.java
-        pattern: "public abstract class Shape"
-        message: "Shape must be declared as an abstract class"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Shape.java
-        pattern: "public abstract double area\\(\\)"
-        message: "Shape must declare abstract method double area()"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Shape.java
-        pattern: "public abstract double perimeter\\(\\)"
-        message: "Shape must declare abstract method double perimeter()"
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 
-  - name: Inheritance structure
-    description: Circle and Rectangle must extend Shape
-    checks:
-      - type: file_exists
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        message: "Circle.java must exist"
-      - type: file_exists
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        message: "Rectangle.java must exist"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        pattern: "extends Shape"
-        message: "Circle must extend Shape"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "extends Shape"
-        message: "Rectangle must extend Shape"
+language: en-US
+tone_instructions: "Be concise and focus on critical issues only"
+early_access: false
+enable_free_tier: true
 
-  - name: Encapsulation - private fields
-    description: All fields in Circle and Rectangle must be private
-    checks:
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        pattern: "private.*double radius"
-        message: "Circle.radius must be private"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "private.*double width"
-        message: "Rectangle.width must be private"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "private.*double height"
-        message: "Rectangle.height must be private"
-      - type: not_contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        pattern: "public.*double radius"
-        message: "Circle.radius must not be public"
-      - type: not_contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "public.*double (width|height)"
-        message: "Rectangle width and height must not be public"
+reviews:
+  profile: chill
+  request_changes_workflow: true
+  high_level_summary: true
+  high_level_summary_placeholder: '@coderabbitai summary'
+  auto_title_placeholder: '@coderabbitai'
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
 
-  - name: No instanceof usage
-    description: Forbid instanceof checks in main source code
-    checks:
-      - type: not_contains_pattern
-        path: src/main/java
-        pattern: "instanceof"
-        message: "Do not use instanceof - use polymorphism instead"
+  # Keep it tighter than the example: include src/**, exclude common heavy dirs
+  path_filters:
+    - "!node_modules/**"
+    - "!dist/**"
+    - "!**/*.min.js"
+    - "src/**"
+    - "README.md"
 
-  - name: Constructor signatures
-    description: Circle and Rectangle must have correct constructor signatures
-    checks:
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        pattern: "public Circle\\(double radius\\)"
-        message: "Circle must have constructor Circle(double radius)"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "public Rectangle\\(double width, double height\\)"
-        message: "Rectangle must have constructor Rectangle(double width, double height)"
+  # Use documented, path-scoped guidance (human-readable, not a linter)
+  path_instructions:
+    - path: "src/main/java/**"
+      instructions: |
+        nl.blitz.oop.shapes exercise — enforce these during review:
+        • Abstract base type:
+          - src/main/java/nl/blitz/oop/shapes/Shape.java exists
+          - public abstract class Shape
+          - declares: public abstract double area(), public abstract double perimeter()
+        • Inheritance:
+          - Circle.java and Rectangle.java extend Shape
+        • Constructors:
+          - Circle(double radius)
+          - Rectangle(double width, double height)
+        • Encapsulation:
+          - Circle.radius and Rectangle.width/height are private
+          - No public mutable fields anywhere under nl.blitz.oop.shapes
+        • No instanceof:
+          - Aggregations (area/perimeter) must call shape.area()/shape.perimeter() polymorphically
+        • Package hygiene:
+          - All classes are in package nl.blitz.oop.shapes
+        • Demo scaffold:
+          - Demo.java exists but must not print computed area/perimeter values
 
-  - name: Placeholder methods exist
-    description: area() and perimeter() methods must exist in concrete classes
-    checks:
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        pattern: "public double area\\(\\)"
-        message: "Circle must have area() method"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        pattern: "public double perimeter\\(\\)"
-        message: "Circle must have perimeter() method"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "public double area\\(\\)"
-        message: "Rectangle must have area() method"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "public double perimeter\\(\\)"
-        message: "Rectangle must have perimeter() method"
+    - path: "README.md"
+      instructions: |
+        README must contain the exact phrase: "Students must implement the logic".
 
-  - name: Package hygiene
-    description: All classes must be in nl.blitz.oop.shapes package
-    checks:
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Shape.java
-        pattern: "package nl\\.blitz\\.oop\\.shapes"
-        message: "Shape must be in nl.blitz.oop.shapes package"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Circle.java
-        pattern: "package nl\\.blitz\\.oop\\.shapes"
-        message: "Circle must be in nl.blitz.oop.shapes package"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
-        pattern: "package nl\\.blitz\\.oop\\.shapes"
-        message: "Rectangle must be in nl.blitz.oop.shapes package"
-      - type: contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes/Demo.java
-        pattern: "package nl\\.blitz\\.oop\\.shapes"
-        message: "Demo must be in nl.blitz.oop.shapes package"
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    ignore_title_keywords:
+      - "wip"
+      - "draft"
+    labels: []
+    drafts: false
+    base_branches: []
 
-  - name: No public mutable fields
-    description: No public fields allowed in the package
-    checks:
-      - type: not_contains_pattern
-        path: src/main/java/nl/blitz/oop/shapes
-        pattern: "^\\s*public\\s+.*\\s+\\w+\\s*;"
-        message: "No public fields allowed - use private fields"
+  # Light, broadly useful tools. Add PMD/Semgrep configs later if desired.
+  tools:
+    github-checks:
+      enabled: true
+      timeout_ms: 90000
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    pmd:
+      enabled: true
+    semgrep:
+      enabled: true
 
-  
+# Agentic gate before merge (instruction-based checks; not regex).
+pre_merge_checks:
+  docstrings:
+    mode: warning
+    threshold: 80
+  title:
+    mode: warning
+    requirements: "Title should be concise and descriptive"
+  description:
+    mode: warning
+  issue_assessment:
+    mode: warning
+
+  custom_checks:
+    - mode: error
+      name: "No instanceof in nl.blitz.oop.shapes"
+      instructions: >
+        Fail if any Java file under src/main/java/nl/blitz/oop/shapes uses
+        'instanceof' to select behavior for area or perimeter aggregation.
+        Enforce polymorphism: call shape.area() / shape.perimeter() directly.
+
+    - mode: error
+      name: "OOP structure present"
+      instructions: >
+        Fail if any of the following are missing or incorrect:
+        - Shape.java exists at src/main/java/nl/blitz/oop/shapes/Shape.java
+          and declares: public abstract class Shape with
+          public abstract double area() and public abstract double perimeter().
+        - Circle.java and Rectangle.java both extend Shape.
+        - Circle has public Circle(double radius).
+        - Rectangle has public Rectangle(double width, double height).
+        - All classes in package nl.blitz.oop.shapes.
+
+    - mode: warning
+      name: "Encapsulation"
+      instructions: >
+        Warn if Circle.radius or Rectangle.width/height are not private,
+        or if there are any public mutable fields under nl.blitz.oop.shapes.
+
+    - mode: warning
+      name: "README phrase"
+      instructions: >
+        Warn if README.md does not contain the exact phrase:
+        "Students must implement the logic".
+
+    - mode: warning
+      name: "Demo scaffold behavior"
+      instructions: >
+        Warn if Demo.java prints computed area or perimeter values.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "**/.cursorrules"
+      - "**/CODING_STANDARDS.md"
+
+code_generation:
+  docstrings:
+    language: en-US
+  unit_tests:
+    path_instructions: []

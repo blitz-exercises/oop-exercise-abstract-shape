@@ -6,7 +6,7 @@ package nl.blitz.oop.shapes;
  */
 public class Rectangle extends Shape {
     
-    private final double width;
+    public double width;
     private final double height;
     
     /**
