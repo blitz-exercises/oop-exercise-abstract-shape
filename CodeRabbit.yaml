@@ -1,0 +1,152 @@
+rules:
+  - name: Abstract base class exists
+    description: Class nl.blitz.oop.shapes.Shape must exist and be abstract, declaring abstract methods area() and perimeter()
+    checks:
+      - type: file_exists
+        path: src/main/java/nl/blitz/oop/shapes/Shape.java
+        message: "Shape.java must exist in nl.blitz.oop.shapes package"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Shape.java
+        pattern: "public abstract class Shape"
+        message: "Shape must be declared as an abstract class"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Shape.java
+        pattern: "public abstract double area\\(\\)"
+        message: "Shape must declare abstract method double area()"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Shape.java
+        pattern: "public abstract double perimeter\\(\\)"
+        message: "Shape must declare abstract method double perimeter()"
+
+  - name: Inheritance structure
+    description: Circle and Rectangle must extend Shape
+    checks:
+      - type: file_exists
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        message: "Circle.java must exist"
+      - type: file_exists
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        message: "Rectangle.java must exist"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        pattern: "extends Shape"
+        message: "Circle must extend Shape"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "extends Shape"
+        message: "Rectangle must extend Shape"
+
+  - name: Encapsulation - private fields
+    description: All fields in Circle and Rectangle must be private
+    checks:
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        pattern: "private.*double radius"
+        message: "Circle.radius must be private"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "private.*double width"
+        message: "Rectangle.width must be private"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "private.*double height"
+        message: "Rectangle.height must be private"
+      - type: not_contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        pattern: "public.*double radius"
+        message: "Circle.radius must not be public"
+      - type: not_contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "public.*double (width|height)"
+        message: "Rectangle width and height must not be public"
+
+  - name: No instanceof usage
+    description: Forbid instanceof checks in main source code
+    checks:
+      - type: not_contains_pattern
+        path: src/main/java
+        pattern: "instanceof"
+        message: "Do not use instanceof - use polymorphism instead"
+
+  - name: Constructor signatures
+    description: Circle and Rectangle must have correct constructor signatures
+    checks:
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        pattern: "public Circle\\(double radius\\)"
+        message: "Circle must have constructor Circle(double radius)"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "public Rectangle\\(double width, double height\\)"
+        message: "Rectangle must have constructor Rectangle(double width, double height)"
+
+  - name: Placeholder methods exist
+    description: area() and perimeter() methods must exist in concrete classes
+    checks:
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        pattern: "public double area\\(\\)"
+        message: "Circle must have area() method"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        pattern: "public double perimeter\\(\\)"
+        message: "Circle must have perimeter() method"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "public double area\\(\\)"
+        message: "Rectangle must have area() method"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "public double perimeter\\(\\)"
+        message: "Rectangle must have perimeter() method"
+
+  - name: Package hygiene
+    description: All classes must be in nl.blitz.oop.shapes package
+    checks:
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Shape.java
+        pattern: "package nl\\.blitz\\.oop\\.shapes"
+        message: "Shape must be in nl.blitz.oop.shapes package"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Circle.java
+        pattern: "package nl\\.blitz\\.oop\\.shapes"
+        message: "Circle must be in nl.blitz.oop.shapes package"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Rectangle.java
+        pattern: "package nl\\.blitz\\.oop\\.shapes"
+        message: "Rectangle must be in nl.blitz.oop.shapes package"
+      - type: contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Demo.java
+        pattern: "package nl\\.blitz\\.oop\\.shapes"
+        message: "Demo must be in nl.blitz.oop.shapes package"
+
+  - name: No public mutable fields
+    description: No public fields allowed in the package
+    checks:
+      - type: not_contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes
+        pattern: "^\\s*public\\s+.*\\s+\\w+\\s*;"
+        message: "No public fields allowed - use private fields"
+
+  - name: No demo output
+    description: Demo must not print computed numeric results in scaffold
+    checks:
+      - type: file_exists
+        path: src/main/java/nl/blitz/oop/shapes/Demo.java
+        message: "Demo.java must exist"
+      - type: not_contains_pattern
+        path: src/main/java/nl/blitz/oop/shapes/Demo.java
+        pattern: "System\\.out\\.println.*(area|perimeter)"
+        message: "Demo must not print computed area or perimeter values"
+
+  - name: README present
+    description: README.md must exist and contain required phrase
+    checks:
+      - type: file_exists
+        path: README.md
+        message: "README.md must exist"
+      - type: contains_pattern
+        path: README.md
+        pattern: "Students must implement the logic"
+        message: "README.md must contain the phrase 'Students must implement the logic'"
+
