@@ -14,8 +14,9 @@ public class Circle extends Shape {
      * @throws IllegalArgumentException if radius is not positive
      */
     public Circle(double radius) {
-        // TODO: Student implements validation here
-        // Validate that radius > 0, throw IllegalArgumentException if not
+        if (radius <= 0) {
+            throw new IllegalArgumentException("Radius must be positive");
+        }
         this.radius = radius;
     }
     

@@ -16,8 +16,12 @@ public class Rectangle extends Shape {
      * @throws IllegalArgumentException if width or height is not positive
      */
     public Rectangle(double width, double height) {
-        // TODO: Student implements validation here
-        // Validate that width > 0 and height > 0, throw IllegalArgumentException if not
+        if (width <= 0) {
+            throw new IllegalArgumentException("Width must be positive");
+        }
+        if (height <= 0) {
+            throw new IllegalArgumentException("Height must be positive");
+        }
         this.width = width;
         this.height = height;
     }
