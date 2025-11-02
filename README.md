@@ -48,7 +48,7 @@ In the `Demo.main()` method:
 - Do not add public mutable state (no public setters unless necessary)
 - Access fields only within the same class
 
-### Step 5: (Optional) Add Output
+### Step 5: Add Output
 
 Once all implementations are complete:
 - Add print statements in `Demo.main()` to display the computed totals
@@ -70,7 +70,7 @@ mvn test
 
 ## Grading
 
-Grading is performed automatically using CodeRabbit.yaml, which enforces structural rules:
+Feedback is given once you create a pull request to main
 
 - Abstract base class exists with abstract methods
 - Concrete classes properly extend the abstract base class
