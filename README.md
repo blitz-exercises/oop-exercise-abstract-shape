@@ -2,7 +2,9 @@
 
 ## Description
 
-This exercise introduces object-oriented programming concepts including abstraction, inheritance, and polymorphism through geometric shapes. Students will learn to create abstract base classes and implement concrete subclasses.
+This exercise introduces object-oriented programming concepts including 
+abstraction, inheritance, and polymorphism through geometric shapes. 
+Students will learn to create abstract base classes and implement concrete subclasses.
 
 **Important**: This repository intentionally contains only stubs and TODOs. Students must implement the logic.
 
@@ -81,7 +83,8 @@ Grading is performed automatically using CodeRabbit.yaml, which enforces structu
 - Package structure is correct
 - No public mutable fields
 
-**Note**: CodeRabbit.yaml checks for structural correctness and coding standards. It does NOT provide the solution or verify numeric correctness of calculations.
+**Note**: CodeRabbit.yaml checks for structural correctness and coding standards. 
+It does NOT provide the solution or verify numeric correctness of calculations.
 
 ## Project Structure
 

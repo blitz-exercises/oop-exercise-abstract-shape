@@ -22,27 +22,24 @@ public class Demo {
      * methods are complete.
      */
     public static void main(String[] args) {
-        // TODO: Create a List<Shape> with multiple shapes
-        // List<Shape> shapes = new ArrayList<>();
-        // shapes.add(new Circle(5.0));
-        // shapes.add(new Rectangle(3.0, 4.0));
-        // ... add more shapes ...
+        List<Shape> shapes = new ArrayList<>();
+        shapes.add(new Circle(5.0));
+        shapes.add(new Circle(10.0));
+        shapes.add(new Rectangle(3.0, 4.0));
+        shapes.add(new Rectangle(5.0, 10.0));
+
+        double totalArea = 0.0;
+        for (Shape shape : shapes) {
+            totalArea += shape.area();
+        }
         
-        // TODO: Compute total area using polymorphism
-        // double totalArea = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalArea += shape.area();
-        // }
+        double totalPerimeter = 0.0;
+        for (Shape shape : shapes) {
+            totalPerimeter += shape.perimeter();
+        }
         
-        // TODO: Compute total perimeter using polymorphism
-        // double totalPerimeter = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalPerimeter += shape.perimeter();
-        // }
-        
-        // TODO: (Optional) Print results once implementations are done
-        // System.out.println("Total area: " + totalArea);
-        // System.out.println("Total perimeter: " + totalPerimeter);
+        System.out.println("Total area: " + totalArea);
+        System.out.println("Total perimeter: " + totalPerimeter);
     }
 }
 
