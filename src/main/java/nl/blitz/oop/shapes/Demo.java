@@ -27,22 +27,29 @@ public class Demo {
         // shapes.add(new Circle(5.0));
         // shapes.add(new Rectangle(3.0, 4.0));
         // ... add more shapes ...
+        List<Shape> shapes = new ArrayList<Shape>();
+        shapes.add(new Circle(5.0));
+        shapes.add(new Circle(4.0));
+        shapes.add(new Circle(3.0));
+        shapes.add(new Rectangle(3.0, 4.0));
+        shapes.add(new Rectangle(2.0, 3.0));
+        shapes.add(new Rectangle(1.0, 2.0));
         
         // TODO: Compute total area using polymorphism
-        // double totalArea = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalArea += shape.area();
-        // }
-        
+        double totalArea = 0.0;
+        for (Shape shape : shapes) {
+            totalArea += shape.area();
+        }
+
         // TODO: Compute total perimeter using polymorphism
-        // double totalPerimeter = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalPerimeter += shape.perimeter();
-        // }
+        double totalPerimeter = 0.0;
+        for (Shape shape : shapes) {
+            totalPerimeter += shape.perimeter();
+        }
         
         // TODO: (Optional) Print results once implementations are done
-        // System.out.println("Total area: " + totalArea);
-        // System.out.println("Total perimeter: " + totalPerimeter);
+        System.out.println("Total area: " + totalArea);
+        System.out.println("Total perimeter: " + totalPerimeter);
     }
 }
 

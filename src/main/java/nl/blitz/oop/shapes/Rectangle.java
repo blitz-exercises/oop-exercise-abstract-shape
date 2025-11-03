@@ -20,6 +20,10 @@ public class Rectangle extends Shape {
         // Validate that width > 0 and height > 0, throw IllegalArgumentException if not
         this.width = width;
         this.height = height;
+
+        if (width < 0 || height < 0) {
+            throw new IllegalArgumentException("width/height must be positive");
+        }
     }
     
     /**
@@ -28,7 +32,7 @@ public class Rectangle extends Shape {
      */
     @Override
     public double area() {
-        throw new UnsupportedOperationException("TODO");
+        return width * height;
     }
     
     /**
@@ -37,7 +41,7 @@ public class Rectangle extends Shape {
      */
     @Override
     public double perimeter() {
-        throw new UnsupportedOperationException("TODO");
+        return 2 * (width + height);
     }
 }
 

@@ -17,6 +17,10 @@ public class Circle extends Shape {
         // TODO: Student implements validation here
         // Validate that radius > 0, throw IllegalArgumentException if not
         this.radius = radius;
+
+        if (radius < 0) {
+            throw new IllegalArgumentException("Radius must be positive");
+        }
     }
     
     /**
@@ -25,7 +29,7 @@ public class Circle extends Shape {
      */
     @Override
     public double area() {
-        throw new UnsupportedOperationException("TODO");
+        return Math.pow(Math.PI, radius);
     }
     
     /**
@@ -34,7 +38,7 @@ public class Circle extends Shape {
      */
     @Override
     public double perimeter() {
-        throw new UnsupportedOperationException("TODO");
+        return 2 * Math.PI * radius;
     }
 }
 
