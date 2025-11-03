@@ -21,28 +21,35 @@ public class Demo {
      * Students will implement the logic here once Circle and Rectangle
      * methods are complete.
      */
-    public static void main(String[] args) {
-        // TODO: Create a List<Shape> with multiple shapes
-        // List<Shape> shapes = new ArrayList<>();
-        // shapes.add(new Circle(5.0));
-        // shapes.add(new Rectangle(3.0, 4.0));
-        // ... add more shapes ...
-        
-        // TODO: Compute total area using polymorphism
-        // double totalArea = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalArea += shape.area();
-        // }
-        
-        // TODO: Compute total perimeter using polymorphism
-        // double totalPerimeter = 0.0;
-        // for (Shape shape : shapes) {
-        //     totalPerimeter += shape.perimeter();
-        // }
-        
-        // TODO: (Optional) Print results once implementations are done
-        // System.out.println("Total area: " + totalArea);
-        // System.out.println("Total perimeter: " + totalPerimeter);
-    }
-}
+        public static void main(String[] args) {
+            // Create a List<Shape> with multiple shapes
+            List<Shape> shapes = new ArrayList<>();
 
+            // Add Circle objects
+            shapes.add(new Circle(5.0));
+            shapes.add(new Circle(4.5));
+            shapes.add(new Circle(1.9));
+
+            // Add Rectangle objects
+            shapes.add(new Rectangle(2.0, 2.0));
+            shapes.add(new Rectangle(3.0, 4.0));
+            shapes.add(new Rectangle(1.5, 2.1));
+
+
+            // Compute total area using polymorphism
+            double totalArea = 0.0;
+            for (Shape shape : shapes) {
+                totalArea += shape.area();  // call the overridden area() method
+            }
+
+            // Compute total perimeter using polymorphism
+            double totalPerimeter = 0.0;
+            for (Shape shape : shapes) {
+                totalPerimeter += shape.perimeter();  // call the overridden perimeter() method
+            }
+
+            // Print results
+            System.out.println("Total area: " + totalArea);
+            System.out.println("Total perimeter: " + totalPerimeter);
+        }
+    }
